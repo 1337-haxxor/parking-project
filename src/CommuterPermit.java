@@ -1,8 +1,9 @@
 import java.math.BigDecimal;
+import java.util.List;
 
 public class CommuterPermit extends Permit {
     public static final BigDecimal COMMUTER_BASE = new BigDecimal("35.00");
-    private static final BigDecimal COMMUTER_DISCOUNT = new BigDecimal("0.15"); // 15%
+    private static final RateModifier COMMUTER_DISCOUNT = new PercentageDiscountModifier(new BigDecimal("0.15"));
 
     public CommuterPermit() {
         super(COMMUTER_BASE);
@@ -14,8 +15,7 @@ public class CommuterPermit extends Permit {
     }
 
     @Override
-    protected BigDecimal applyProgramAdjustments(BigDecimal amount) {
-        // Automatic 15% discount for commuter incentive
-        return amount.multiply(BigDecimal.ONE.subtract(COMMUTER_DISCOUNT));
+    public List<RateModifier> getProgramModifiers() {
+        return List.of(COMMUTER_DISCOUNT);
     }
 }
